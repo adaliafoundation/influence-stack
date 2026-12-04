@@ -194,6 +194,12 @@ certificate renewal cron is needed. Check Caddy logs if DNS or certificate setup
 fails. Only Caddy's ports should be public; Docker-published ports need review
 independently of the host UFW rules.
 
+Managed Caddy requests P-384 certificate keys. Existing certificates switch on
+their next renewal; changing this setting does not immediately replace a valid
+certificate. The managed configuration disables the admin API, so restart Caddy
+after changing its configuration. With `EDGE_MODE=external`, configure the
+certificate key type in the external proxy instead.
+
 Before cutover verify:
 
 - Client health returns 204; runtime config has the temporary API and production preset.
